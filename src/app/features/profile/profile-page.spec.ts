@@ -14,6 +14,7 @@ const user: User = {
   name: 'Ana',
   email: 'ana@email.com',
   role: 'regular',
+  notificationPreferences: { libraryShared: true },
   avatar: '',
   createdAt: '',
   updatedAt: '',

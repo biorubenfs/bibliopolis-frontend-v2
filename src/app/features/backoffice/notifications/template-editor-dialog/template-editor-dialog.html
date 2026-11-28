@@ -1,0 +1,76 @@
+<h2 mat-dialog-title>{{ label.name }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <mat-dialog-content>
+    <p class="description">{{ label.description }}</p>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Título</mat-label>
+      <input
+        #titleInput
+        matInput
+        formControlName="title"
+        [attr.maxlength]="maxLength"
+        autocomplete="off"
+        required
+      />
+      <mat-hint align="end">{{ titleValue().length }} / {{ maxLength }}</mat-hint>
+      @if (title.hasError('required')) {
+        <mat-error>Escribe un título.</mat-error>
+      } @else if (title.hasError('unknownVariables')) {
+        <mat-error>
+          Variable no disponible: {{ title.getError('unknownVariables').join(', ') }}. Usa los
+          botones de abajo.
+        </mat-error>
+      } @else if (title.hasError('strayBraces')) {
+        <mat-error
+          >Las variables se escriben entre llaves dobles, como {{ exampleToken }}.</mat-error
+        >
+      } @else if (title.hasError('maxlength')) {
+        <mat-error>No puede tener más de {{ maxLength }} caracteres.</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="variables" role="group" aria-labelledby="template-variables-label">
+      <span class="variables-label" id="template-variables-label">Insertar variable:</span>
+      @for (item of variables; track item.variable) {
+        <button mat-stroked-button type="button" class="variable" (click)="insert(item.variable)">
+          <mat-icon aria-hidden="true">add</mat-icon>
+          {{ item.label }}
+        </button>
+      }
+    </div>
+
+    <div class="preview" aria-live="polite">
+      <span class="preview-label">Vista previa</span>
+      <p class="preview-text">{{ preview() || '—' }}</p>
+    </div>
+
+    <div class="error" role="alert">
+      @if (error(); as message) {
+        <mat-icon aria-hidden="true">error</mat-icon>
+        <span>{{ message }}</span>
+      }
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions>
+    <button
+      mat-button
+      type="button"
+      class="restore"
+      [disabled]="isDefault()"
+      (click)="restoreDefault()"
+    >
+      Restaurar predeterminada
+    </button>
+    <button mat-button type="button" mat-dialog-close>Cancelar</button>
+    <button mat-flat-button type="submit" [disabled]="isUnchanged() || saving()">
+      @if (saving()) {
+        <mat-spinner diameter="20" aria-label="Guardando plantilla" />
+      } @else {
+        Guardar
+      }
+    </button>
+  </mat-dialog-actions>
+</form>

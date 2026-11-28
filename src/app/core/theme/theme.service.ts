@@ -29,6 +29,9 @@ export class ThemeService {
   private readonly preference = signal<Theme | null>(readStoredTheme());
   private readonly systemDark = signal(false);
 
+  /** What the user chose: a scheme, or null to follow the system. */
+  readonly choice = this.preference.asReadonly();
+
   /** The scheme in use. */
   readonly theme = computed<Theme>(
     () => this.preference() ?? (this.systemDark() ? 'dark' : 'light'),
@@ -47,11 +50,15 @@ export class ThemeService {
     });
   }
 
-  toggle(): void {
-    const next: Theme = this.theme() === 'dark' ? 'light' : 'dark';
-    this.preference.set(next);
+  /** A scheme pinned by the user, or null to follow the system again. */
+  setPreference(theme: Theme | null): void {
+    this.preference.set(theme);
     try {
-      localStorage.setItem(THEME_STORAGE_KEY, next);
+      if (theme === null) {
+        localStorage.removeItem(THEME_STORAGE_KEY);
+      } else {
+        localStorage.setItem(THEME_STORAGE_KEY, theme);
+      }
     } catch {
       // Without storage the choice only lasts for the session
     }
