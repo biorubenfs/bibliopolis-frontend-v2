@@ -1,0 +1,177 @@
+<a mat-button class="back" routerLink="/backoffice/tasks">
+  <mat-icon>arrow_back</mat-icon>
+  Tareas
+</a>
+
+@switch (state()) {
+  @case ('loading') {
+    <div class="status">
+      <mat-spinner diameter="40" aria-label="Cargando la ejecución" />
+    </div>
+  }
+  @case ('not-found') {
+    <div class="status" role="alert">
+      <mat-icon aria-hidden="true">search_off</mat-icon>
+      <h2>Esta ejecución no existe</h2>
+      <p>Las ejecuciones se borran a los seis meses.</p>
+    </div>
+  }
+  @case ('error') {
+    <div class="status" role="alert">
+      <mat-icon aria-hidden="true">cloud_off</mat-icon>
+      <p>No se ha podido cargar la ejecución.</p>
+      <button mat-stroked-button type="button" (click)="follow()">Reintentar</button>
+    </div>
+  }
+  @default {
+    @if (run(); as run) {
+      @if (header(); as header) {
+        <header class="page-header">
+          <div>
+            <h1>{{ run.startedAt | date: 'dd/MM/yyyy, HH:mm' }}</h1>
+            <p class="count">
+              {{ header.task }}
+              <span class="tag" [class]="'tag--' + run.status">{{ header.status.label }}</span>
+              <span class="tag tag--neutral">{{ header.trigger }}</span>
+            </p>
+            @if (header.duration) {
+              <p class="duration">
+                Terminó a las {{ run.finishedAt | date: 'HH:mm' }}, en {{ header.duration }}
+              </p>
+            }
+          </div>
+        </header>
+
+        <!-- Announces the end of a run followed from this page -->
+        <div class="visually-hidden" role="status">{{ announcement() }}</div>
+      }
+
+      @if (run.status === 'running') {
+        <div class="running">
+          <mat-progress-bar mode="indeterminate" aria-label="Ejecución en curso" />
+          <p>La tarea sigue en curso. Esta página se actualiza sola.</p>
+        </div>
+      }
+      @if (run.status === 'failed') {
+        <p class="notice notice--error" role="alert">
+          <mat-icon aria-hidden="true">error</mat-icon>
+          La tarea se detuvo por un error{{ run.error ? ': ' + run.error : '' }}.
+        </p>
+      }
+      @if (run.status === 'interrupted') {
+        <p class="notice">
+          <mat-icon aria-hidden="true">cancel</mat-icon>
+          El servidor se reinició durante la ejecución. Los libros que faltan se revisarán en la
+          próxima.
+        </p>
+      }
+
+      <dl class="stats">
+        @for (stat of stats(); track stat.label) {
+          <div class="stat">
+            <dt>{{ stat.label }}</dt>
+            <dd>{{ stat.value }}</dd>
+          </div>
+        }
+      </dl>
+
+      <div class="toolbar">
+        <h2 class="list-heading">Libros</h2>
+        <!-- A select without its form field, styled as a filter chip -->
+        <div class="outcome-filter" [class.active]="outcome() !== null">
+          <mat-icon aria-hidden="true">filter_list</mat-icon>
+          <mat-select
+            class="outcome-select"
+            panelClass="app-chip-select-panel"
+            placeholder="Todos los resultados"
+            aria-label="Filtrar por resultado"
+            [panelWidth]="null"
+            [value]="outcome()"
+            (selectionChange)="changeOutcome($event.value)"
+          >
+            <mat-option [value]="null">Todos los resultados</mat-option>
+            @for (option of outcomeOptions; track option.value) {
+              <mat-option [value]="option.value">{{ option.label }}</mat-option>
+            }
+          </mat-select>
+        </div>
+      </div>
+
+      @switch (itemsState()) {
+        @case ('loading') {
+          <div class="status">
+            <mat-spinner diameter="40" aria-label="Cargando libros" />
+          </div>
+        }
+        @case ('error') {
+          <div class="status" role="alert">
+            <mat-icon aria-hidden="true">cloud_off</mat-icon>
+            <p>No se han podido cargar los libros.</p>
+            <button mat-stroked-button type="button" (click)="loadItems()">Reintentar</button>
+          </div>
+        }
+        @default {
+          @if (rows().length === 0) {
+            <div class="status empty">
+              <mat-icon aria-hidden="true">library_books</mat-icon>
+              @if (outcome() !== null) {
+                <p>Ningún libro con este resultado.</p>
+              } @else if (run.status === 'running') {
+                <p>Todavía no se ha revisado ningún libro.</p>
+              } @else {
+                <p>No había ningún libro sin autores ni sin portada.</p>
+              }
+            </div>
+          } @else {
+            <ul class="list">
+              @for (row of rows(); track row.item.id) {
+                <li class="row">
+                  <div class="cover" aria-hidden="true">
+                    @if (row.item.changes.cover?.coverUrl; as coverUrl) {
+                      <img [src]="coverUrl" alt="" width="48" height="72" loading="lazy" />
+                    } @else {
+                      <mat-icon>menu_book</mat-icon>
+                    }
+                  </div>
+                  <div class="row-main">
+                    <p class="row-title">
+                      {{ row.item.bookTitle }}
+                      <span class="tag" [class]="'tag--' + row.item.outcome">{{
+                        row.outcome
+                      }}</span>
+                    </p>
+                    <p class="row-detail">{{ row.item.isbn ?? 'Sin ISBN' }}</p>
+                    <p class="row-detail item-detail">{{ row.detail }}</p>
+                  </div>
+                  <div class="row-actions">
+                    <button
+                      mat-icon-button
+                      type="button"
+                      [disabled]="openingBookId() === row.item.bookId"
+                      [attr.aria-label]="'Editar ' + row.item.bookTitle"
+                      (click)="editBook(row.item)"
+                    >
+                      <mat-icon aria-hidden="true">edit</mat-icon>
+                    </button>
+                  </div>
+                </li>
+              }
+            </ul>
+          }
+        }
+      }
+
+      @if (showPaginator()) {
+        <mat-paginator
+          [length]="itemsTotal()"
+          [pageIndex]="pageIndex()"
+          [pageSize]="pageSize()"
+          [pageSizeOptions]="pageSizeOptions"
+          showFirstLastButtons
+          (page)="changePage($event)"
+          aria-label="Páginas de libros"
+        />
+      }
+    }
+  }
+}
