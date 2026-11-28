@@ -1,0 +1,51 @@
+<header class="page-header">
+  <h1>Ajustes</h1>
+</header>
+
+<div class="sections">
+  <section class="card" aria-labelledby="appearance-section-title">
+    <h2 id="appearance-section-title">Apariencia</h2>
+    <p class="description" id="theme-description">
+      Con «Sistema», Bibliopolis usa el modo claro u oscuro de tu dispositivo.
+    </p>
+
+    <mat-button-toggle-group
+      class="theme"
+      aria-label="Tema"
+      aria-describedby="theme-description"
+      hideSingleSelectionIndicator
+      [value]="themeChoice()"
+      (change)="changeTheme($event)"
+    >
+      <mat-button-toggle [value]="systemTheme">
+        <mat-icon aria-hidden="true">contrast</mat-icon>
+        Sistema
+      </mat-button-toggle>
+      <mat-button-toggle value="light">
+        <mat-icon aria-hidden="true">light_mode</mat-icon>
+        Claro
+      </mat-button-toggle>
+      <mat-button-toggle value="dark">
+        <mat-icon aria-hidden="true">dark_mode</mat-icon>
+        Oscuro
+      </mat-button-toggle>
+    </mat-button-toggle-group>
+  </section>
+
+  @if (showNotifications()) {
+    <section class="card" aria-labelledby="notifications-section-title">
+      <h2 id="notifications-section-title">Notificaciones</h2>
+      <p class="description">
+        Elige qué avisos quieres recibir. La bienvenida a Bibliopolis se envía siempre.
+      </p>
+
+      <mat-slide-toggle
+        [checked]="preferences()?.libraryShared ?? true"
+        [disabled]="preferences() === undefined || saving()"
+        (change)="changeLibraryShared($event)"
+      >
+        Cuando alguien comparta una biblioteca conmigo
+      </mat-slide-toggle>
+    </section>
+  }
+</div>

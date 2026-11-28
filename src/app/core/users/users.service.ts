@@ -5,7 +5,7 @@ import { Observable, catchError, map, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { ApiError } from '../http/api-error';
 import { ApiItemResponse, flatten } from '../http/api.models';
-import { User } from './user.model';
+import { NotificationPreferences, User } from './user.model';
 
 export interface UpdatePassword {
   currentPassword: string;
@@ -23,6 +23,19 @@ export class UsersService {
       map((response) => flatten(response.results)),
       catchError((error: HttpErrorResponse) => throwError(() => ApiError.fromHttpError(error))),
     );
+  }
+
+  /** Turns the notifications of each type on or off. Only for regular users. */
+  updateNotificationPreferences(preferences: NotificationPreferences): Observable<User> {
+    return this.http
+      .patch<ApiItemResponse<Omit<User, 'id'>>>(
+        `${this.meUrl}/notification-preferences`,
+        preferences,
+      )
+      .pipe(
+        map((response) => flatten(response.results)),
+        catchError((error: HttpErrorResponse) => throwError(() => ApiError.fromHttpError(error))),
+      );
   }
 
   updatePassword(passwords: UpdatePassword): Observable<void> {

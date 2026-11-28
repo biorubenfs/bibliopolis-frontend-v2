@@ -1,5 +1,5 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -14,7 +14,7 @@ import {
 import { map } from 'rxjs';
 
 import { AuthService } from '../../core/auth/auth.service';
-import { ThemeService } from '../../core/theme/theme.service';
+import { NotificationsService } from '../../core/notifications/notifications.service';
 import { APP_VERSION } from '../../core/version';
 
 interface NavItem {
@@ -32,7 +32,11 @@ const READER_NAV: NavItem[] = [
 const BACKOFFICE_NAV: NavItem[] = [
   { label: 'Libros', icon: 'library_books', path: '/backoffice/books' },
   { label: 'Usuarios', icon: 'group', path: '/backoffice/users' },
+  { label: 'Notificaciones', icon: 'notifications', path: '/backoffice/notifications' },
 ];
+
+/** Beyond this the badge shows «99+». */
+const MAX_BADGE_COUNT = 99;
 
 /** Desktop breakpoint: the sidebar stays open next to the content. */
 const DESKTOP_QUERY = '(min-width: 900px)';
@@ -54,13 +58,14 @@ const DESKTOP_QUERY = '(min-width: 900px)';
 export class Shell {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
-  protected readonly theme = inject(ThemeService);
+  private readonly notifications = inject(NotificationsService);
   protected readonly version = APP_VERSION;
 
   /** The same layout serves the reader screens and the backoffice, set by the route data. */
   protected readonly isBackoffice = inject(ActivatedRoute).snapshot.data['area'] === 'backoffice';
   protected readonly navItems = this.isBackoffice ? BACKOFFICE_NAV : READER_NAV;
   protected readonly profilePath = this.isBackoffice ? '/backoffice/profile' : '/profile';
+  protected readonly settingsPath = this.isBackoffice ? '/backoffice/settings' : '/settings';
 
   protected readonly isDesktop = toSignal(
     inject(BreakpointObserver)
@@ -76,7 +81,22 @@ export class Shell {
   });
   protected readonly initial = computed(() => this.user()?.name.charAt(0).toUpperCase() ?? '');
 
+  protected readonly unreadCount = this.notifications.unreadCount;
+  protected readonly unreadBadge = computed(() => {
+    const count = this.unreadCount();
+    return count > MAX_BADGE_COUNT ? `${MAX_BADGE_COUNT}+` : `${count}`;
+  });
+  protected readonly notificationsLabel = computed(() => {
+    const count = this.unreadCount();
+    if (count === 0) return 'Notificaciones';
+    return count === 1 ? 'Notificaciones, 1 sin leer' : `Notificaciones, ${count} sin leer`;
+  });
+
   constructor() {
+    // Admins get no notifications
+    if (!this.isBackoffice) {
+      this.notifications.watchUnreadCount(inject(DestroyRef));
+    }
     if (!this.user()) {
       // A 401 is handled by the auth interceptor; other errors just leave the avatar empty
       this.auth.loadCurrentUser().subscribe({ error: () => undefined });

@@ -1,0 +1,47 @@
+@use '../../core/styles/page-header';
+
+:host {
+  @include page-header.page;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+h1 {
+  margin: 0;
+  font: var(--app-font-title);
+  letter-spacing: var(--app-font-title-tracking);
+  color: var(--mat-sys-on-surface);
+}
+
+.sections {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+}
+
+// Same look as the profile cards
+.card {
+  padding: 24px;
+  border-radius: var(--app-card-radius);
+  background: var(--app-card-background);
+  box-shadow: var(--app-card-shadow);
+
+  h2 {
+    margin: 0 0 8px;
+    font: var(--mat-sys-title-large);
+    color: var(--mat-sys-on-surface);
+  }
+}
+
+.description {
+  margin: 0 0 20px;
+  font: var(--mat-sys-body-medium);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.theme mat-icon {
+  margin-right: 6px;
+  vertical-align: middle;
+}

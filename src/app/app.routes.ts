@@ -35,9 +35,23 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'notifications',
+        title: 'Notificaciones · Backoffice · Bibliopolis',
+        loadComponent: () =>
+          import('./features/backoffice/notifications/backoffice-notifications-page').then(
+            (m) => m.BackofficeNotificationsPage,
+          ),
+      },
+      {
         path: 'profile',
         title: 'Perfil · Bibliopolis',
         loadComponent: () => import('./features/profile/profile-page').then((m) => m.ProfilePage),
+      },
+      {
+        path: 'settings',
+        title: 'Ajustes · Bibliopolis',
+        loadComponent: () =>
+          import('./features/settings/settings-page').then((m) => m.SettingsPage),
       },
     ],
   },
@@ -111,6 +125,18 @@ export const routes: Routes = [
         path: 'profile',
         title: 'Perfil · Bibliopolis',
         loadComponent: () => import('./features/profile/profile-page').then((m) => m.ProfilePage),
+      },
+      {
+        path: 'notifications',
+        title: 'Notificaciones · Bibliopolis',
+        loadComponent: () =>
+          import('./features/notifications/notifications-page').then((m) => m.NotificationsPage),
+      },
+      {
+        path: 'settings',
+        title: 'Ajustes · Bibliopolis',
+        loadComponent: () =>
+          import('./features/settings/settings-page').then((m) => m.SettingsPage),
       },
     ],
   },

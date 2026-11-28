@@ -188,3 +188,29 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
+
+// The bell with the unread count on its top right corner, in the sidebar and in the top bar
+.icon-with-badge {
+  position: relative;
+  display: inline-flex;
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  box-sizing: border-box;
+  background: var(--mat-sys-error);
+  color: var(--mat-sys-on-error);
+  font: 600 0.6875rem / 16px var(--mat-sys-label-small-font);
+  text-align: center;
+  pointer-events: none;
+}
+
+.topbar-notifications {
+  margin-left: auto;
+}

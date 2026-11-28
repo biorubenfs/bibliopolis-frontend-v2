@@ -17,10 +17,10 @@ describe('ThemeService', () => {
     expect(document.documentElement.style.colorScheme).toBe('');
   });
 
-  it('toggles to dark, pins it on the root element and remembers it', async () => {
+  it('pins a chosen scheme on the root element and remembers it', async () => {
     const service = TestBed.inject(ThemeService);
 
-    service.toggle();
+    service.setPreference('dark');
     await TestBed.inject(ApplicationRef).whenStable();
 
     expect(service.theme()).toBe('dark');
@@ -33,9 +33,20 @@ describe('ThemeService', () => {
 
     const service = TestBed.inject(ThemeService);
 
+    expect(service.choice()).toBe('dark');
     expect(service.theme()).toBe('dark');
-    service.toggle();
+  });
+
+  it('follows the system again and forgets the choice', async () => {
+    localStorage.setItem(THEME_STORAGE_KEY, 'dark');
+    const service = TestBed.inject(ThemeService);
+
+    service.setPreference(null);
+    await TestBed.inject(ApplicationRef).whenStable();
+
+    expect(service.choice()).toBeNull();
     expect(service.theme()).toBe('light');
-    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('light');
+    expect(document.documentElement.style.colorScheme).toBe('');
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBeNull();
   });
 });
