@@ -1,0 +1,37 @@
+// The tags and icons of the status of a run, shared by the list and the detail of the runs
+
+.tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font: var(--mat-sys-label-small);
+  vertical-align: middle;
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
+}
+
+.tag--neutral,
+.tag--interrupted,
+.tag--skipped {
+  background: var(--mat-sys-surface-container-highest);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.tag--failed {
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}
+
+.status-icon {
+  flex: none;
+  color: var(--mat-sys-primary);
+}
+
+.status-icon--failed {
+  color: var(--mat-sys-error);
+}
+
+.status-icon--interrupted {
+  color: var(--mat-sys-on-surface-variant);
+}

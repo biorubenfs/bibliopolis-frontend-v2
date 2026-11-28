@@ -43,6 +43,22 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'tasks',
+        title: 'Tareas · Backoffice · Bibliopolis',
+        loadComponent: () =>
+          import('./features/backoffice/tasks/backoffice-tasks-page').then(
+            (m) => m.BackofficeTasksPage,
+          ),
+      },
+      {
+        path: 'tasks/:id',
+        title: 'Ejecución · Tareas · Backoffice · Bibliopolis',
+        loadComponent: () =>
+          import('./features/backoffice/tasks/task-run-page/task-run-page').then(
+            (m) => m.TaskRunPage,
+          ),
+      },
+      {
         path: 'profile',
         title: 'Perfil · Bibliopolis',
         loadComponent: () => import('./features/profile/profile-page').then((m) => m.ProfilePage),

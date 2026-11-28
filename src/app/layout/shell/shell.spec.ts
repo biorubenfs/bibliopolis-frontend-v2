@@ -65,7 +65,7 @@ describe('Shell', () => {
     const links = Array.from(element.querySelectorAll('.nav-list a span')).map((a) =>
       a.textContent?.trim(),
     );
-    expect(links).toEqual(['Libros', 'Usuarios', 'Notificaciones']);
+    expect(links).toEqual(['Libros', 'Usuarios', 'Notificaciones', 'Tareas']);
     expect(element.querySelector('a.account')?.getAttribute('href')).toBe('/backoffice/profile');
   });
 

@@ -33,6 +33,7 @@ const BACKOFFICE_NAV: NavItem[] = [
   { label: 'Libros', icon: 'library_books', path: '/backoffice/books' },
   { label: 'Usuarios', icon: 'group', path: '/backoffice/users' },
   { label: 'Notificaciones', icon: 'notifications', path: '/backoffice/notifications' },
+  { label: 'Tareas', icon: 'update', path: '/backoffice/tasks' },
 ];
 
 /** Beyond this the badge shows «99+». */

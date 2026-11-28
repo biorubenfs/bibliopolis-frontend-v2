@@ -1,0 +1,22 @@
+@use 'task-status';
+
+// The whole row opens the run
+.row-link {
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 150ms;
+
+  &:hover {
+    background: var(--mat-sys-surface-container);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--mat-sys-primary);
+    outline-offset: 2px;
+  }
+}
+
+.chevron {
+  flex: none;
+  color: var(--mat-sys-on-surface-variant);
+}

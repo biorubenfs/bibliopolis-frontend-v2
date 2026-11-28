@@ -51,6 +51,13 @@ export class CatalogBooksService {
     );
   }
 
+  get(id: string): Observable<CatalogBook> {
+    return this.http.get<ApiItemResponse<BookAttributes>>(`${this.baseUrl}/${id}`).pipe(
+      map((response) => flatten(response.results)),
+      catchError(toApiError),
+    );
+  }
+
   /** The catalog book with that ISBN, or null. */
   findByIsbn(isbn: string): Observable<CatalogBook | null> {
     return this.list({ skip: 0, limit: 1, search: isbn }).pipe(
