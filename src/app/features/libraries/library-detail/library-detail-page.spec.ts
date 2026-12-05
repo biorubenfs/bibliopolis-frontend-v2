@@ -51,7 +51,7 @@ function book(id: string, title: string): UserBook {
     rating: null,
     notes: null,
     readingStatus: null,
-    finishedAt: null,
+    finishedYear: null,
     userId: 'u1',
     createdAt: '',
     updatedAt: '',

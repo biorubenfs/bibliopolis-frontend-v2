@@ -8,7 +8,7 @@ import { UserBooksService } from '../../user-books/user-books.service';
 import { LibrariesService } from '../libraries.service';
 import { AddToLibrariesDialog } from '../add-to-libraries-dialog/add-to-libraries-dialog';
 import { RemoveBookDialog } from '../remove-book-dialog/remove-book-dialog';
-import { BookDetailDialog, localDay } from './book-detail-dialog';
+import { BookDetailDialog } from './book-detail-dialog';
 
 const book: UserBook = {
   id: 'ub1',
@@ -22,7 +22,7 @@ const book: UserBook = {
   rating: 8,
   notes: 'Muy recomendable',
   readingStatus: null,
-  finishedAt: null,
+  finishedYear: null,
   userId: 'u1',
   createdAt: '',
   updatedAt: '',
@@ -194,7 +194,7 @@ describe('BookDetailDialog', () => {
       rating: 9,
       notes: 'Otra nota',
       readingStatus: null,
-      finishedAt: null,
+      finishedYear: null,
     });
     expect(close).toHaveBeenCalledWith(updated);
   });
@@ -210,7 +210,7 @@ describe('BookDetailDialog', () => {
       rating: null,
       notes: 'Muy recomendable',
       readingStatus: null,
-      finishedAt: null,
+      finishedYear: null,
     });
   });
 
@@ -224,7 +224,7 @@ describe('BookDetailDialog', () => {
       rating: 8,
       notes: null,
       readingStatus: null,
-      finishedAt: null,
+      finishedYear: null,
     });
   });
 
@@ -338,7 +338,7 @@ describe('BookDetailDialog', () => {
       rating: 8,
       notes: 'Otra nota',
       readingStatus: null,
-      finishedAt: null,
+      finishedYear: null,
     });
     expect(close).toHaveBeenCalledWith(expect.objectContaining({ notes: 'Otra nota' }));
   });
@@ -348,15 +348,26 @@ describe('BookDetailDialog', () => {
       Array.from(
         element.querySelectorAll<HTMLButtonElement>('app-reading-status-input button'),
       ).find((button) => button.textContent?.includes(label))!;
-    const dateInput = (element: HTMLElement) =>
-      element.querySelector<HTMLInputElement>('input[type="date"]');
+    const currentYear = new Date().getFullYear();
+    /** The finish year select, or null when it is not shown. */
+    const yearSelect = (element: HTMLElement) =>
+      element.querySelector<HTMLElement>('mat-select[formControlName="finishedYear"]');
+    /** Opens the year select and returns its options, which live in an overlay. */
+    const openYears = async (
+      element: HTMLElement,
+      fixture: { whenStable: () => Promise<void> },
+    ) => {
+      yearSelect(element)!.querySelector<HTMLElement>('.mat-mdc-select-trigger')!.click();
+      await fixture.whenStable();
+      return Array.from(document.querySelectorAll<HTMLElement>('mat-option'));
+    };
 
-    it('shows the current status pressed, and the date only for a read book', async () => {
+    it('shows the current status pressed, and the year only for a read book', async () => {
       const reading = await setup({ overrides: { readingStatus: 'reading' } });
 
       expect(statusButton(reading.element, 'Leyendo').getAttribute('aria-pressed')).toBe('true');
       expect(statusButton(reading.element, 'Leído').getAttribute('aria-pressed')).toBe('false');
-      expect(dateInput(reading.element)).toBeNull();
+      expect(yearSelect(reading.element)).toBeNull();
     });
 
     it('shows «Sin estado» for a book without status', async () => {
@@ -367,7 +378,7 @@ describe('BookDetailDialog', () => {
       );
     });
 
-    it('suggests today when marking a book as read, and saves it', async () => {
+    it('suggests the current year when marking a book as read, and saves it', async () => {
       const { element, update, clickButton } = await setup();
 
       statusButton(element, 'Leído').click();
@@ -377,46 +388,75 @@ describe('BookDetailDialog', () => {
         rating: 8,
         notes: 'Muy recomendable',
         readingStatus: 'read',
-        finishedAt: localDay(),
+        finishedYear: currentYear,
       });
     });
 
-    it('saves a read book without date when the date is emptied', async () => {
+    it('offers «Sin año» and the years from the current one back to 2000', async () => {
+      const { element, fixture } = await setup({
+        overrides: { readingStatus: 'read', finishedYear: 2024 },
+      });
+
+      const options = await openYears(element, fixture);
+
+      expect(options[0].textContent?.trim()).toBe('Sin año');
+      expect(options[1].textContent?.trim()).toBe(String(currentYear));
+      expect(options.at(-1)?.textContent?.trim()).toBe('2000');
+      expect(options).toHaveLength(currentYear - 2000 + 2);
+    });
+
+    it('saves another year chosen in the select', async () => {
+      const { element, fixture, update, clickButton } = await setup({
+        overrides: { readingStatus: 'read', finishedYear: null },
+      });
+
+      const options = await openYears(element, fixture);
+      options.find((option) => option.textContent?.trim() === '2015')!.click();
+      await fixture.whenStable();
+      await clickButton('Guardar');
+
+      expect(update).toHaveBeenCalledWith(
+        'ub1',
+        expect.objectContaining({ readingStatus: 'read', finishedYear: 2015 }),
+      );
+    });
+
+    it('saves a read book without year when «Sin año» is chosen', async () => {
       const { element, fixture, update, clickButton } = await setup();
 
       statusButton(element, 'Leído').click();
       await fixture.whenStable();
-      const input = dateInput(element)!;
-      input.value = '';
-      input.dispatchEvent(new Event('input'));
+      const options = await openYears(element, fixture);
+      options[0].click();
+      await fixture.whenStable();
       await clickButton('Guardar');
 
       expect(update).toHaveBeenCalledWith(
         'ub1',
-        expect.objectContaining({ readingStatus: 'read', finishedAt: null }),
+        expect.objectContaining({ readingStatus: 'read', finishedYear: null }),
       );
     });
 
-    it('clears the date when a read book goes back to another status', async () => {
+    it('clears the year when a read book goes back to another status', async () => {
       const { element, fixture, update, clickButton } = await setup({
-        overrides: { readingStatus: 'read', finishedAt: '2026-03-14' },
+        overrides: { readingStatus: 'read', finishedYear: 2024 },
       });
-      expect(dateInput(element)?.value).toBe('2026-03-14');
+      expect(yearSelect(element)?.textContent).toContain('2024');
 
       statusButton(element, 'Pendiente').click();
       await fixture.whenStable();
-      expect(dateInput(element)).toBeNull();
+      expect(yearSelect(element)).toBeNull();
       await clickButton('Guardar');
 
       expect(update).toHaveBeenCalledWith(
         'ub1',
-        expect.objectContaining({ readingStatus: 'to_read', finishedAt: null }),
+        expect.objectContaining({ readingStatus: 'to_read', finishedYear: null }),
       );
     });
 
-    it('gets the date back when a mistake is undone before saving', async () => {
+    it('gets the year back when a mistake is undone before saving', async () => {
       const { element, fixture } = await setup({
-        overrides: { readingStatus: 'read', finishedAt: '2026-03-14' },
+        overrides: { readingStatus: 'read', finishedYear: 2024 },
       });
 
       statusButton(element, 'Pendiente').click();
@@ -424,12 +464,12 @@ describe('BookDetailDialog', () => {
       statusButton(element, 'Leído').click();
       await fixture.whenStable();
 
-      expect(dateInput(element)?.value).toBe('2026-03-14');
+      expect(yearSelect(element)?.textContent).toContain('2024');
     });
 
     it('clears the status when clicking on the current one', async () => {
       const { element, update, clickButton } = await setup({
-        overrides: { readingStatus: 'read', finishedAt: '2026-03-14' },
+        overrides: { readingStatus: 'read', finishedYear: 2024 },
       });
 
       statusButton(element, 'Leído').click();
@@ -437,25 +477,7 @@ describe('BookDetailDialog', () => {
 
       expect(update).toHaveBeenCalledWith(
         'ub1',
-        expect.objectContaining({ readingStatus: null, finishedAt: null }),
-      );
-    });
-
-    it('does not save a date in the future', async () => {
-      const { element, fixture, update, close, clickButton } = await setup({
-        overrides: { readingStatus: 'read', finishedAt: null },
-      });
-
-      const input = dateInput(element)!;
-      input.value = '2999-01-01';
-      input.dispatchEvent(new Event('input'));
-      await clickButton('Guardar');
-      fixture.detectChanges();
-
-      expect(update).not.toHaveBeenCalled();
-      expect(close).not.toHaveBeenCalled();
-      expect(element.querySelector('mat-error')?.textContent).toContain(
-        'No puede ser posterior a hoy',
+        expect.objectContaining({ readingStatus: null, finishedYear: null }),
       );
     });
   });

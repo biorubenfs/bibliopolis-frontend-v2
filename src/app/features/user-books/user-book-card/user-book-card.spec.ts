@@ -16,7 +16,7 @@ describe('UserBookCard', () => {
     rating: 8,
     notes: 'Muy recomendable',
     readingStatus: null,
-    finishedAt: null,
+    finishedYear: null,
     userId: 'u1',
     createdAt: '',
     updatedAt: '',

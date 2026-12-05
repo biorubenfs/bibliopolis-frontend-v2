@@ -25,7 +25,7 @@ function book(id: string, title: string, libraries = ['l1']): UserBook {
     rating: null,
     notes: null,
     readingStatus: null,
-    finishedAt: null,
+    finishedYear: null,
     userId: 'u1',
     createdAt: '',
     updatedAt: '',

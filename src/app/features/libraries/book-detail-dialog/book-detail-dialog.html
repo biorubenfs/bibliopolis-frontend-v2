@@ -62,15 +62,16 @@
     </app-reading-status-input>
 
     @if (readingStatus() === 'read') {
-      <!-- The date input of the browser: its own calendar, in the language of the user -->
+      <!-- Only the years that can be saved: nothing to validate. Typing a year jumps to it -->
       <mat-form-field appearance="outline">
-        <mat-label>Fecha de lectura</mat-label>
-        <input matInput type="date" formControlName="finishedAt" [attr.max]="today" />
-        @if (form.controls.finishedAt.hasError('future')) {
-          <mat-error>No puede ser posterior a hoy</mat-error>
-        } @else {
-          <mat-hint>Déjala vacía si no recuerdas cuándo lo terminaste</mat-hint>
-        }
+        <mat-label>Año de lectura</mat-label>
+        <mat-select formControlName="finishedYear">
+          <mat-option [value]="null">Sin año</mat-option>
+          @for (year of years; track year) {
+            <mat-option [value]="year">{{ year }}</mat-option>
+          }
+        </mat-select>
+        <mat-hint>Elige «Sin año» si no recuerdas cuándo lo terminaste</mat-hint>
       </mat-form-field>
     }
 

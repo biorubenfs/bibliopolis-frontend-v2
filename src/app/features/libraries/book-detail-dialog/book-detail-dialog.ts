@@ -1,12 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, output, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import {
-  AbstractControl,
-  NonNullableFormBuilder,
-  ReactiveFormsModule,
-  ValidationErrors,
-  Validators,
-} from '@angular/forms';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import {
   MAT_DIALOG_DATA,
@@ -18,11 +12,12 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSelectModule } from '@angular/material/select';
 
 import { BookLibraries } from '../../user-books/book-libraries/book-libraries';
 import { RatingInput } from '../../user-books/rating-input/rating-input';
 import { ReadingStatusInput } from '../../user-books/reading-status-input/reading-status-input';
-import { USER_BOOK_NOTES_MAX_LENGTH, UserBook } from '../../user-books/user-book.model';
+import { USER_BOOK_NOTES_MAX_LENGTH, UserBook, readYears } from '../../user-books/user-book.model';
 import { UserBooksService } from '../../user-books/user-books.service';
 import {
   ADD_TO_LIBRARIES_DIALOG_SIZE,
@@ -45,18 +40,6 @@ export type BookDetailDialogResult = UserBook | 'removed';
 
 const REMOVE_DIALOG_SIZE = { width: '520px', maxWidth: 'calc(100vw - 32px)' };
 
-/** The day of the user, as YYYY-MM-DD: the format of the date inputs and of the backend. */
-export function localDay(date = new Date()): string {
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${date.getFullYear()}-${month}-${day}`;
-}
-
-/** Nobody finishes a book in the future. YYYY-MM-DD texts sort as dates. */
-function notAfterToday(control: AbstractControl<string>): ValidationErrors | null {
-  return control.value && control.value > localDay() ? { future: true } : null;
-}
-
 /**
  * Shows a book, with the libraries that contain it, and lets the user edit its rating, notes and
  * reading status, which are only persisted when saving. It adds the book to other libraries right
@@ -73,6 +56,7 @@ function notAfterToday(control: AbstractControl<string>): ValidationErrors | nul
     MatIconModule,
     MatInputModule,
     MatProgressSpinnerModule,
+    MatSelectModule,
     BookLibraries,
     RatingInput,
     ReadingStatusInput,
@@ -99,18 +83,18 @@ export class BookDetailDialog {
 
   protected readonly notesMaxLength = USER_BOOK_NOTES_MAX_LENGTH;
 
-  /** The latest day a book can be finished, for the date input. */
-  protected readonly today = localDay();
+  /** The year of the user: the one suggested when marking a book as read, and the newest offered. */
+  protected readonly currentYear = new Date().getFullYear();
+  protected readonly years = readYears(this.currentYear, this.book.finishedYear);
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     rating: [this.book.rating],
     notes: [this.book.notes ?? '', Validators.maxLength(USER_BOOK_NOTES_MAX_LENGTH)],
     readingStatus: [this.book.readingStatus],
-    // Empty for no date, as the date input gives it
-    finishedAt: [this.book.finishedAt ?? '', notAfterToday],
+    finishedYear: [this.book.finishedYear],
   });
 
-  /** Only a read book has a finish date: the field is only shown then. */
+  /** Only a read book has a finish year: the field is only shown then. */
   protected readonly readingStatus = toSignal(this.form.controls.readingStatus.valueChanges, {
     initialValue: this.book.readingStatus,
   });
@@ -118,7 +102,7 @@ export class BookDetailDialog {
   constructor() {
     this.form.controls.readingStatus.valueChanges
       .pipe(takeUntilDestroyed())
-      .subscribe((status) => this.updateFinishedAt(status));
+      .subscribe((status) => this.updateFinishedYear(status));
   }
 
   /** Covers come from external services, so a URL may stop working: show the placeholder then. */
@@ -144,7 +128,7 @@ export class BookDetailDialog {
         // The backend expects null, not an empty text, for a book without notes
         notes: this.form.controls.notes.value.trim() || null,
         readingStatus: this.form.controls.readingStatus.value,
-        finishedAt: this.finishedAtToSave(),
+        finishedYear: this.finishedYearToSave(),
       })
       .subscribe({
         next: (book) => this.dialogRef.close(book),
@@ -156,27 +140,27 @@ export class BookDetailDialog {
   }
 
   /**
-   * Marking a book as read suggests today as its finish date. If it was already read when the
-   * dialog opened, it gets back its date instead, so undoing a mistake before saving loses nothing.
-   * Any other status has no finish date.
+   * Marking a book as read suggests the current year as its finish year. If it was already read
+   * when the dialog opened, it gets back its year instead, so undoing a mistake before saving loses
+   * nothing. Any other status has no finish year.
    */
-  private updateFinishedAt(status: UserBook['readingStatus']): void {
-    const finishedAt = this.form.controls.finishedAt;
+  private updateFinishedYear(status: UserBook['readingStatus']): void {
+    const finishedYear = this.form.controls.finishedYear;
     if (status !== 'read') {
-      finishedAt.setValue('');
+      finishedYear.setValue(null);
     } else if (this.book.readingStatus === 'read') {
-      finishedAt.setValue(this.book.finishedAt ?? '');
+      finishedYear.setValue(this.book.finishedYear);
     } else {
-      finishedAt.setValue(this.today);
+      finishedYear.setValue(this.currentYear);
     }
   }
 
-  /** Only a read book may have a finish date, and it may not: null then. */
-  private finishedAtToSave(): string | null {
+  /** Only a read book may have a finish year, and it may not: null then. */
+  private finishedYearToSave(): number | null {
     if (this.form.controls.readingStatus.value !== 'read') {
       return null;
     }
-    return this.form.controls.finishedAt.value || null;
+    return this.form.controls.finishedYear.value;
   }
 
   /** Following a link to a library leaves the dialog behind, so it closes without changes. */
