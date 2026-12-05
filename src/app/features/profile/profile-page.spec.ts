@@ -154,7 +154,7 @@ describe('ProfilePage', () => {
     await fixture.whenStable();
 
     expect(updateName).toHaveBeenCalledTimes(1);
-    expect(element.querySelector('mat-spinner')?.getAttribute('aria-label')).toBe(
+    expect(element.querySelector('app-book-loader')?.getAttribute('aria-label')).toBe(
       'Actualizando perfil',
     );
   });

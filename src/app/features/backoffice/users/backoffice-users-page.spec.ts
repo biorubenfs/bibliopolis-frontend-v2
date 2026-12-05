@@ -59,7 +59,7 @@ describe('BackofficeUsersPage', () => {
     const { element, list } = await setup({ q: 'ana' });
 
     expect(list).toHaveBeenCalledWith({ skip: 0, limit: 12, search: 'ana' });
-    expect(element.querySelector('mat-spinner')).toBeNull();
+    expect(element.querySelector('app-book-loader')).toBeNull();
     const titles = Array.from(element.querySelectorAll('.row-title')).map((t) =>
       t.textContent?.trim(),
     );

@@ -359,14 +359,14 @@ describe('LibrariesPage', () => {
       next.click();
       await wait();
 
-      expect(element.querySelector('mat-spinner')).not.toBeNull();
+      expect(element.querySelector('app-book-loader')).not.toBeNull();
       expect(element.querySelector('mat-paginator')).toBe(paginator);
       expect(document.activeElement).toBe(next);
 
       nextPage.next({ items: [library('12', 'Novela')], total: 13 });
       await wait();
 
-      expect(element.querySelector('mat-spinner')).toBeNull();
+      expect(element.querySelector('app-book-loader')).toBeNull();
       expect(element.querySelector('mat-paginator')).toBe(paginator);
       expect(document.activeElement).toBe(next);
     });
@@ -534,7 +534,7 @@ describe('LibrariesPage', () => {
       element
         .querySelector<HTMLButtonElement>('[aria-label="Marcar Ensayo como favorita"]')!
         .click();
-      expect(element.querySelector('mat-spinner')).toBeNull();
+      expect(element.querySelector('app-book-loader')).toBeNull();
       await wait();
 
       expect(update).toHaveBeenCalledWith('2', { isFavorite: true });

@@ -56,7 +56,9 @@ describe('SharedLibraryCard', () => {
     fixture.detectChanges();
 
     expect(element.querySelector('[aria-label="Descargar Novela, de Ana"]')).toBeNull();
-    expect(element.querySelector('mat-spinner')?.getAttribute('aria-label')).toBe('Descargando');
+    expect(element.querySelector('app-book-loader')?.getAttribute('aria-label')).toBe(
+      'Descargando',
+    );
   });
 
   it('only offers to download and to leave: the rest is up to the owner', () => {

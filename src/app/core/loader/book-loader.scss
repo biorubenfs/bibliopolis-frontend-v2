@@ -1,0 +1,121 @@
+// Colours come from the theme: the cover is the brand primary, the paper uses the
+// --app-book-loader-* tokens of styles.scss (light paper in both schemes)
+:host {
+  --book-loader-size: 40px;
+  --book-loader-duration: 1.8s;
+
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--book-loader-size);
+  height: calc(var(--book-loader-size) * 0.72);
+}
+
+// The cover peeks out around the pages
+.cover {
+  position: absolute;
+  inset: 0;
+  background: var(--mat-sys-primary);
+  border-radius: calc(var(--book-loader-size) * 0.06);
+}
+
+.page {
+  position: absolute;
+  top: 6%;
+  bottom: 10%;
+  width: 44%;
+}
+
+// Lines of text (only noticeable from ~32px up)
+.left::after,
+.right::after,
+.face::after {
+  content: '';
+  position: absolute;
+  inset: 18% 16%;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--app-book-loader-ink) 0 calc(var(--book-loader-size) * 0.025),
+    transparent 0 calc(var(--book-loader-size) * 0.07)
+  );
+}
+
+.left,
+.face.back {
+  border-radius: 8% 0 0 8% / 4% 0 0 4%;
+  background: linear-gradient(
+    to left,
+    var(--app-book-loader-paper-shade),
+    var(--app-book-loader-paper) 35%
+  );
+}
+
+.right,
+.face.front {
+  border-radius: 0 8% 8% 0 / 0 4% 4% 0;
+  background: linear-gradient(
+    to right,
+    var(--app-book-loader-paper-shade),
+    var(--app-book-loader-paper) 35%
+  );
+}
+
+.left {
+  left: 6%;
+}
+
+.right {
+  left: 50%;
+}
+
+// A sheet turning over the spine, from the right half to the left one
+.flip {
+  left: 50%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  animation: book-loader-flip var(--book-loader-duration) cubic-bezier(0.45, 0.05, 0.35, 1) infinite;
+
+  &:nth-of-type(5) {
+    animation-delay: calc(var(--book-loader-duration) / -3);
+  }
+
+  &:nth-of-type(6) {
+    animation-delay: calc(var(--book-loader-duration) / -3 * 2);
+  }
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+
+  &.front::after {
+    inset: 18% 16% 18% 22%;
+  }
+
+  &.back {
+    transform: rotateY(180deg);
+
+    &::after {
+      inset: 18% 22% 18% 16%;
+    }
+  }
+}
+
+@keyframes book-loader-flip {
+  0%,
+  15% {
+    transform: perspective(calc(var(--book-loader-size) * 4)) rotateY(0deg);
+  }
+
+  65%,
+  100% {
+    transform: perspective(calc(var(--book-loader-size) * 4)) rotateY(-180deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --book-loader-duration: 4s;
+  }
+}

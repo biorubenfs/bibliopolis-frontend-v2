@@ -4,7 +4,7 @@
   @case ('loading') {
     <mat-dialog-content>
       <div class="status">
-        <mat-spinner diameter="32" aria-label="Cargando tus bibliotecas" />
+        <app-book-loader diameter="32" aria-label="Cargando tus bibliotecas" />
       </div>
     </mat-dialog-content>
     <mat-dialog-actions align="end">
@@ -76,7 +76,7 @@
             disabledInteractive
           >
             @if (adding()) {
-              <mat-spinner diameter="20" aria-label="Añadiendo libro" />
+              <app-book-loader diameter="20" aria-label="Añadiendo libro" />
             } @else {
               Añadir
             }

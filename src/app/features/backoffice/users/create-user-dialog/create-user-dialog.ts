@@ -5,10 +5,10 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 import { ApiError } from '../../../../core/http/api-error';
 import { ManagedUsersService, UserWithPassword } from '../managed-users.service';
+import { BookLoader } from '../../../../core/loader/book-loader';
 
 /** Creates a regular user. Closes with the user and the generated password, or nothing. */
 @Component({
@@ -19,7 +19,7 @@ import { ManagedUsersService, UserWithPassword } from '../managed-users.service'
     MatDialogModule,
     MatFormFieldModule,
     MatInputModule,
-    MatProgressSpinnerModule,
+    BookLoader,
   ],
   template: `
     <h2 mat-dialog-title>Nuevo usuario</h2>
@@ -48,7 +48,7 @@ import { ManagedUsersService, UserWithPassword } from '../managed-users.service'
         <button mat-button type="button" mat-dialog-close>Cancelar</button>
         <button mat-flat-button type="submit" [disabled]="saving()">
           @if (saving()) {
-            <mat-spinner diameter="20" aria-label="Creando usuario" />
+            <app-book-loader diameter="20" aria-label="Creando usuario" />
           } @else {
             Crear
           }

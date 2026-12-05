@@ -10,7 +10,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { catchError, filter, forkJoin, map, of } from 'rxjs';
 
 import { ApiError } from '../../../core/http/api-error';
@@ -18,6 +17,7 @@ import { ListedBook } from '../../user-books/user-book.model';
 import { UserBooksService } from '../../user-books/user-books.service';
 import { LibrariesService } from '../libraries.service';
 import { AddBookToLibrary, Library } from '../library.model';
+import { BookLoader } from '../../../core/loader/book-loader';
 
 type LoadState = 'loading' | 'loaded' | 'error';
 
@@ -61,7 +61,7 @@ export function addedMessage(title: string, libraries: readonly AddedLibrary[]):
  */
 @Component({
   selector: 'app-add-to-libraries-dialog',
-  imports: [MatButtonModule, MatCheckboxModule, MatDialogModule, MatProgressSpinnerModule],
+  imports: [MatButtonModule, MatCheckboxModule, MatDialogModule, BookLoader],
   templateUrl: './add-to-libraries-dialog.html',
   styleUrl: './add-to-libraries-dialog.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

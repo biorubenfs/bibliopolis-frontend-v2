@@ -3,7 +3,6 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 
@@ -18,6 +17,7 @@ import {
   TemplateEditorDialog,
   TemplateEditorDialogData,
 } from './template-editor-dialog/template-editor-dialog';
+import { BookLoader } from '../../../core/loader/book-loader';
 
 const DIALOG_SIZE = { width: '640px', maxWidth: 'calc(100vw - 32px)' };
 
@@ -29,7 +29,7 @@ const VARIABLE_PLACEHOLDERS = Object.fromEntries(
 /** The titles of the notifications that the users get, one row per type. */
 @Component({
   selector: 'app-backoffice-notifications-page',
-  imports: [DatePipe, MatButtonModule, MatIconModule, MatProgressSpinnerModule, MatTooltipModule],
+  imports: [DatePipe, MatButtonModule, MatIconModule, BookLoader, MatTooltipModule],
   templateUrl: './backoffice-notifications-page.html',
   styleUrls: ['../shared/backoffice-page.scss', './backoffice-notifications-page.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

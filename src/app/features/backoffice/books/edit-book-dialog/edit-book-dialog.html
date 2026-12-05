@@ -47,7 +47,7 @@
       @switch (coversState()) {
         @case ('loading') {
           <div class="covers-status" role="status">
-            <mat-spinner diameter="24" aria-hidden="true" />
+            <app-book-loader diameter="24" aria-hidden="true" />
             Buscando portadas en las fuentes…
           </div>
         }
@@ -113,7 +113,7 @@
     <button mat-button type="button" mat-dialog-close>Cancelar</button>
     <button mat-flat-button type="submit" [disabled]="saving()">
       @if (saving()) {
-        <mat-spinner diameter="20" aria-label="Guardando cambios" />
+        <app-book-loader diameter="20" aria-label="Guardando cambios" />
       } @else {
         Guardar
       }

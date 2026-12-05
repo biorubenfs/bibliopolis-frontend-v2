@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 import { UserBook } from '../../user-books/user-book.model';
 import { LibrariesService } from '../libraries.service';
+import { BookLoader } from '../../../core/loader/book-loader';
 
 export interface RemoveBookDialogData {
   libraryId: string;
@@ -14,7 +14,7 @@ export interface RemoveBookDialogData {
 /** Asks for confirmation and removes the book from the library. Closes with `true` once done. */
 @Component({
   selector: 'app-remove-book-dialog',
-  imports: [MatButtonModule, MatDialogModule, MatProgressSpinnerModule],
+  imports: [MatButtonModule, MatDialogModule, BookLoader],
   template: `
     <h2 mat-dialog-title>¿Quitar «{{ data.book.bookTitle }}»?</h2>
     <mat-dialog-content>
@@ -38,7 +38,7 @@ export interface RemoveBookDialogData {
         (click)="confirm()"
       >
         @if (removing()) {
-          <mat-spinner diameter="20" aria-label="Quitando libro" />
+          <app-book-loader diameter="20" aria-label="Quitando libro" />
         } @else {
           Quitar
         }

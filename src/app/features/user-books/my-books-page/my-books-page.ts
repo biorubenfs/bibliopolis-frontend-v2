@@ -5,7 +5,6 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatPaginatorIntl, MatPaginatorModule } from '@angular/material/paginator';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { RouterLink } from '@angular/router';
 
@@ -39,6 +38,7 @@ import { UserBookCard } from '../user-book-card/user-book-card';
 import { UserBook } from '../user-book.model';
 import { UserBooksService } from '../user-books.service';
 import { UserBooksTable } from '../user-books-table/user-books-table';
+import { BookLoader } from '../../../core/loader/book-loader';
 
 const DETAIL_DIALOG_SIZE = { width: '440px', maxWidth: 'calc(100vw - 32px)' };
 
@@ -55,7 +55,7 @@ const DETAIL_DIALOG_SIZE = { width: '440px', maxWidth: 'calc(100vw - 32px)' };
     MatIconModule,
     MatInputModule,
     MatPaginatorModule,
-    MatProgressSpinnerModule,
+    BookLoader,
     ReadingStatusFilter,
     RouterLink,
     UserBookCard,

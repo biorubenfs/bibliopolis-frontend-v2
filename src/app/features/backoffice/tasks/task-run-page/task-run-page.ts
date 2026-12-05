@@ -16,7 +16,6 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatPaginatorIntl, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { RouterLink } from '@angular/router';
@@ -40,6 +39,7 @@ import {
   formatDuration,
 } from '../task-run.model';
 import { TaskRunsService } from '../task-runs.service';
+import { BookLoader } from '../../../../core/loader/book-loader';
 
 type LoadState = 'loading' | 'loaded' | 'not-found' | 'error';
 
@@ -83,7 +83,7 @@ function describeItem(item: TaskRunItem): string {
     MatIconModule,
     MatPaginatorModule,
     MatProgressBarModule,
-    MatProgressSpinnerModule,
+    BookLoader,
     MatSelectModule,
     RouterLink,
   ],

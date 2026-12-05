@@ -2,9 +2,9 @@ import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 import { ManagedUser, ManagedUsersService, UserWithPassword } from '../managed-users.service';
+import { BookLoader } from '../../../../core/loader/book-loader';
 
 export interface ResetPasswordDialogData {
   user: ManagedUser;
@@ -13,7 +13,7 @@ export interface ResetPasswordDialogData {
 /** Asks for confirmation and resets the password. Closes with the new password, or nothing. */
 @Component({
   selector: 'app-reset-password-dialog',
-  imports: [MatButtonModule, MatDialogModule, MatProgressSpinnerModule],
+  imports: [MatButtonModule, MatDialogModule, BookLoader],
   template: `
     <h2 mat-dialog-title>Restablecer contraseña</h2>
     <mat-dialog-content>
@@ -32,7 +32,7 @@ export interface ResetPasswordDialogData {
       <button mat-button type="button" mat-dialog-close>Cancelar</button>
       <button mat-flat-button type="button" [disabled]="resetting()" (click)="reset()">
         @if (resetting()) {
-          <mat-spinner diameter="20" aria-label="Restableciendo contraseña" />
+          <app-book-loader diameter="20" aria-label="Restableciendo contraseña" />
         } @else {
           Restablecer
         }

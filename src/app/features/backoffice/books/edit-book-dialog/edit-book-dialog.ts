@@ -14,7 +14,6 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatRadioModule } from '@angular/material/radio';
 
 import { ApiError } from '../../../../core/http/api-error';
@@ -26,6 +25,7 @@ import {
   UpdateCatalogBook,
 } from '../catalog-book.model';
 import { CatalogBooksService } from '../catalog-books.service';
+import { BookLoader } from '../../../../core/loader/book-loader';
 
 export interface EditBookDialogData {
   book: CatalogBook;
@@ -49,7 +49,7 @@ export type CoverChoice = 'current' | 'none' | CoverSource;
     MatFormFieldModule,
     MatIconModule,
     MatInputModule,
-    MatProgressSpinnerModule,
+    BookLoader,
     MatRadioModule,
   ],
   templateUrl: './edit-book-dialog.html',

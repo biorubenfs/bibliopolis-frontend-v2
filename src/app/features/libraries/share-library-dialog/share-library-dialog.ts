@@ -22,7 +22,6 @@ import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSlideToggleChange, MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { forkJoin } from 'rxjs';
@@ -32,6 +31,7 @@ import { LibrariesService } from '../libraries.service';
 import { Library } from '../library.model';
 import { LibraryMember, MAX_LIBRARY_MEMBERS, inviteErrorMessage } from '../library-member.model';
 import { LibraryMembersService } from '../library-members.service';
+import { BookLoader } from '../../../core/loader/book-loader';
 
 type LoadState = 'loading' | 'loaded' | 'error';
 
@@ -52,7 +52,7 @@ export const SHARE_DIALOG_SIZE = { width: '520px', maxWidth: 'calc(100vw - 32px)
     MatFormFieldModule,
     MatIconModule,
     MatInputModule,
-    MatProgressSpinnerModule,
+    BookLoader,
     MatSlideToggleModule,
     MatTooltipModule,
   ],

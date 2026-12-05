@@ -4,7 +4,7 @@
   @switch (state()) {
     @case ('loading') {
       <div class="status">
-        <mat-spinner diameter="32" aria-label="Cargando etiquetas" />
+        <app-book-loader diameter="32" aria-label="Cargando etiquetas" />
       </div>
     }
     @case ('error') {
@@ -35,7 +35,7 @@
         <div class="form-actions">
           <button mat-flat-button type="submit" [disabled]="!canCreate() || creating()">
             @if (creating()) {
-              <mat-spinner diameter="20" aria-label="Creando etiqueta" />
+              <app-book-loader diameter="20" aria-label="Creando etiqueta" />
             } @else {
               Crear etiqueta
             }
@@ -81,7 +81,7 @@
                       [disabled]="!canSaveEdit() || savingEdit()"
                     >
                       @if (savingEdit()) {
-                        <mat-spinner diameter="20" aria-label="Guardando etiqueta" />
+                        <app-book-loader diameter="20" aria-label="Guardando etiqueta" />
                       } @else {
                         Guardar
                       }
@@ -127,7 +127,7 @@
                       (click)="confirmDelete(tag)"
                     >
                       @if (deleting()) {
-                        <mat-spinner diameter="20" aria-label="Borrando etiqueta" />
+                        <app-book-loader diameter="20" aria-label="Borrando etiqueta" />
                       } @else {
                         Borrar
                       }

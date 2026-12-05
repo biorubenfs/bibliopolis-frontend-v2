@@ -20,7 +20,6 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatPaginatorIntl, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { RouterLink } from '@angular/router';
 import { Subscription, exhaustMap, takeWhile, timer } from 'rxjs';
@@ -41,6 +40,7 @@ import {
 } from '../import.model';
 import { ImportsService } from '../imports.service';
 import { buildPendingCsv, pendingCsvFileName } from './pending-csv';
+import { BookLoader } from '../../../core/loader/book-loader';
 
 type LoadState = 'loading' | 'loaded' | 'not-found' | 'error';
 type ItemsFilter = 'pending' | 'all' | 'added' | 'already_in_library' | 'duplicate_in_file';
@@ -67,7 +67,7 @@ const DIALOG_SIZE = { width: '520px', maxWidth: 'calc(100vw - 32px)' };
     MatIconModule,
     MatPaginatorModule,
     MatProgressBarModule,
-    MatProgressSpinnerModule,
+    BookLoader,
     RouterLink,
   ],
   templateUrl: './import-report-page.html',

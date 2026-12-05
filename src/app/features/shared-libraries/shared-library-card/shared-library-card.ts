@@ -2,12 +2,12 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from '@an
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { RouterLink } from '@angular/router';
 
 import { LibraryExportFormat } from '../../libraries/library.model';
 import { SharedLibrary } from '../shared-library.model';
+import { BookLoader } from '../../../core/loader/book-loader';
 
 /** A library of another user. Its owner is always visible: names may be repeated among users. */
 @Component({
@@ -16,7 +16,7 @@ import { SharedLibrary } from '../shared-library.model';
     MatButtonModule,
     MatIconModule,
     MatMenuModule,
-    MatProgressSpinnerModule,
+    BookLoader,
     MatTooltipModule,
     RouterLink,
   ],

@@ -3,7 +3,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
 import { MatPaginatorIntl, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 
@@ -16,6 +15,7 @@ import {
 } from '../../core/notifications/notification.model';
 import { NotificationsService } from '../../core/notifications/notifications.service';
 import { PAGE_SIZE_OPTIONS } from '../../core/pagination/pagination';
+import { BookLoader } from '../../core/loader/book-loader';
 
 const UNREAD_FILTER = 'unread';
 /** The lines are short: a bigger page than in the other lists fills the screen. */
@@ -24,13 +24,7 @@ const NOTIFICATIONS_PAGE_SIZE = PAGE_SIZE_OPTIONS[1];
 /** Every notification of the user, with the unread ones first to the eye. */
 @Component({
   selector: 'app-notifications-page',
-  imports: [
-    MatButtonModule,
-    MatChipsModule,
-    MatIconModule,
-    MatPaginatorModule,
-    MatProgressSpinnerModule,
-  ],
+  imports: [MatButtonModule, MatChipsModule, MatIconModule, MatPaginatorModule, BookLoader],
   templateUrl: './notifications-page.html',
   styleUrl: './notifications-page.scss',
   providers: [{ provide: MatPaginatorIntl, useClass: SpanishPaginatorIntl }],

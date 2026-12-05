@@ -9,7 +9,7 @@
 @switch (state()) {
   @case ('loading') {
     <div class="status">
-      <mat-spinner diameter="40" aria-label="Cargando la importación" />
+      <app-book-loader diameter="40" aria-label="Cargando la importación" />
     </div>
   }
   @case ('not-found') {
@@ -132,7 +132,7 @@
         @switch (itemsState()) {
           @case ('loading') {
             <div class="status">
-              <mat-spinner diameter="32" aria-label="Cargando las filas" />
+              <app-book-loader diameter="32" aria-label="Cargando las filas" />
             </div>
           }
           @case ('error') {

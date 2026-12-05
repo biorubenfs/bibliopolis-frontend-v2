@@ -13,7 +13,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatPaginatorIntl, MatPaginatorModule } from '@angular/material/paginator';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { RouterLink } from '@angular/router';
@@ -28,6 +27,7 @@ import { LeaveLibraryDialog } from './leave-library-dialog/leave-library-dialog'
 import { SharedLibrariesService } from './shared-libraries.service';
 import { SharedLibrary, SharedLibraryOwner } from './shared-library.model';
 import { SharedLibraryCard } from './shared-library-card/shared-library-card';
+import { BookLoader } from '../../core/loader/book-loader';
 
 /** Query param with the ID of the owner whose libraries are listed. */
 const OWNER_QUERY_PARAM = 'owner';
@@ -41,7 +41,7 @@ const DIALOG_SIZE = { width: '520px', maxWidth: 'calc(100vw - 32px)' };
     MatButtonModule,
     MatIconModule,
     MatPaginatorModule,
-    MatProgressSpinnerModule,
+    BookLoader,
     MatSelectModule,
     RouterLink,
     SharedLibraryCard,

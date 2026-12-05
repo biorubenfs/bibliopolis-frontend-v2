@@ -35,7 +35,7 @@
 
     @if (queue.current()?.status === 'searching') {
       <div class="searching">
-        <mat-spinner diameter="24" aria-hidden="true" />
+        <app-book-loader diameter="24" aria-hidden="true" />
         Buscando libro…
       </div>
     }
@@ -58,7 +58,7 @@
           (click)="queue.confirm()"
         >
           @if (queue.current()?.status === 'adding') {
-            <mat-spinner diameter="20" aria-label="Añadiendo libro" />
+            <app-book-loader diameter="20" aria-label="Añadiendo libro" />
           } @else {
             Añadir
           }

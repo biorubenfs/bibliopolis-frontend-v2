@@ -19,7 +19,6 @@ import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dial
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Observable, Subscription, map, of, switchMap } from 'rxjs';
 
 import { ApiError } from '../../../../core/http/api-error';
@@ -30,6 +29,7 @@ import { isValidIsbn10, isValidIsbn13, sanitizeIsbn } from '../../../books/isbn'
 import { CatalogBook, CreateCatalogBook } from '../catalog-book.model';
 import { CatalogBooksService } from '../catalog-books.service';
 import { ISBN_SCAN_DIALOG_SIZE, IsbnScanDialog } from '../isbn-scan-dialog/isbn-scan-dialog';
+import { BookLoader } from '../../../../core/loader/book-loader';
 
 /** Closes with the created book, with a book of the catalog to edit, or with nothing. */
 export type NewBookDialogResult =
@@ -65,7 +65,7 @@ function isbnValidator(control: AbstractControl<string>): ValidationErrors | nul
     MatFormFieldModule,
     MatIconModule,
     MatInputModule,
-    MatProgressSpinnerModule,
+    BookLoader,
   ],
   templateUrl: './new-book-dialog.html',
   styleUrl: './new-book-dialog.scss',

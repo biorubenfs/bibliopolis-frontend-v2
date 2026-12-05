@@ -17,7 +17,6 @@ import {
   MatDialogRef,
 } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 import {
   BarcodeScannerService,
@@ -31,6 +30,7 @@ import { IsbnReadFilter } from '../../books/isbn-barcode';
 import { AddBookDialog, AddBookDialogData } from '../add-book-dialog/add-book-dialog';
 import { LibrariesService } from '../libraries.service';
 import { ScanQueue } from './scan-queue';
+import { BookLoader } from '../../../core/loader/book-loader';
 
 export interface ScanBooksDialogData {
   libraryId: string;
@@ -60,7 +60,7 @@ const CAMERA_ERRORS: Record<ScannerErrorKind, string> = {
  */
 @Component({
   selector: 'app-scan-books-dialog',
-  imports: [BookPreview, MatButtonModule, MatDialogModule, MatIconModule, MatProgressSpinnerModule],
+  imports: [BookPreview, MatButtonModule, MatDialogModule, MatIconModule, BookLoader],
   templateUrl: './scan-books-dialog.html',
   styleUrl: './scan-books-dialog.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

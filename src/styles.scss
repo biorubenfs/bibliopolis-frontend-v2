@@ -22,6 +22,10 @@ html {
   --app-card-shadow: 0 1px 2px var(--app-shadow-near), 0 6px 18px var(--app-shadow-far);
   --app-card-shadow-hover:
     0 2px 4px var(--app-shadow-near-hover), 0 12px 28px var(--app-shadow-far-hover);
+  // Paper of the loading indicator (app-book-loader): light in both schemes, like a real book
+  --app-book-loader-paper: light-dark(#ffffff, #e9e7df);
+  --app-book-loader-paper-shade: light-dark(#e5e4dd, #c9c7bd);
+  --app-book-loader-ink: light-dark(#c9cfc3, #a9ad9f);
   // Rounded corners for every outlined field, including the paginator's page size select
   --mat-form-field-outlined-container-shape: 12px;
 

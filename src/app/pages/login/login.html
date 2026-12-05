@@ -56,7 +56,7 @@
 
       <button mat-flat-button type="submit" class="submit" [disabled]="loading()">
         @if (loading()) {
-          <mat-spinner diameter="20" aria-label="Iniciando sesión" />
+          <app-book-loader diameter="20" aria-label="Iniciando sesión" />
         } @else {
           Entrar
         }

@@ -33,7 +33,7 @@
     <div role="status">
       @if (searching()) {
         <div class="searching">
-          <mat-spinner diameter="24" aria-hidden="true" />
+          <app-book-loader diameter="24" aria-hidden="true" />
           Buscando libro…
         </div>
       }
@@ -92,7 +92,7 @@
     @if (previewBook() || manual()) {
       <button mat-flat-button type="submit" [disabled]="saving()">
         @if (saving()) {
-          <mat-spinner diameter="20" aria-label="Dando de alta el libro" />
+          <app-book-loader diameter="20" aria-label="Dando de alta el libro" />
         } @else {
           Dar de alta
         }

@@ -57,7 +57,7 @@ describe('BackofficeBooksPage', () => {
     const { element, list } = await setup();
 
     expect(list).toHaveBeenCalledWith({ skip: 0, limit: 12, search: '' });
-    expect(element.querySelector('mat-spinner')).toBeNull();
+    expect(element.querySelector('app-book-loader')).toBeNull();
     expect(element.querySelector('.row-title')?.textContent).toContain('Rossiya');
     expect(element.querySelector('.count')?.textContent).toContain('1 libro en el catálogo');
   });

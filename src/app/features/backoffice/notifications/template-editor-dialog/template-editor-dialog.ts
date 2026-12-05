@@ -23,7 +23,6 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 import { ApiError } from '../../../../core/http/api-error';
 import {
@@ -38,6 +37,7 @@ import {
   variableToken,
 } from '../notification-template.model';
 import { NotificationTemplatesService } from '../notification-templates.service';
+import { BookLoader } from '../../../../core/loader/book-loader';
 
 export interface TemplateEditorDialogData {
   template: NotificationTemplate;
@@ -65,7 +65,7 @@ function templateValidator(allowed: readonly string[]): ValidatorFn {
     MatFormFieldModule,
     MatIconModule,
     MatInputModule,
-    MatProgressSpinnerModule,
+    BookLoader,
   ],
   templateUrl: './template-editor-dialog.html',
   styleUrl: './template-editor-dialog.scss',

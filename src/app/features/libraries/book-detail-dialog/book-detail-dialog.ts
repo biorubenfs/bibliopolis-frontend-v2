@@ -17,7 +17,6 @@ import {
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 import { BookLibraries } from '../../user-books/book-libraries/book-libraries';
 import { RatingInput } from '../../user-books/rating-input/rating-input';
@@ -33,6 +32,7 @@ import {
   toBookToAdd,
 } from '../add-to-libraries-dialog/add-to-libraries-dialog';
 import { RemoveBookDialog, RemoveBookDialogData } from '../remove-book-dialog/remove-book-dialog';
+import { BookLoader } from '../../../core/loader/book-loader';
 
 export interface BookDetailDialogData {
   /** The library the book is being viewed from. Without it the book cannot be removed. */
@@ -72,7 +72,7 @@ function notAfterToday(control: AbstractControl<string>): ValidationErrors | nul
     MatFormFieldModule,
     MatIconModule,
     MatInputModule,
-    MatProgressSpinnerModule,
+    BookLoader,
     BookLibraries,
     RatingInput,
     ReadingStatusInput,

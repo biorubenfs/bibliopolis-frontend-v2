@@ -13,7 +13,6 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
 import { MatPaginatorIntl, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Subscription, distinctUntilChanged, map } from 'rxjs';
@@ -46,6 +45,7 @@ import {
   ShareLibraryDialog,
   ShareLibraryDialogData,
 } from './share-library-dialog/share-library-dialog';
+import { BookLoader } from '../../core/loader/book-loader';
 
 type LoadState = 'loading' | 'loaded' | 'error';
 
@@ -84,7 +84,7 @@ const LIMIT_QUERY_PARAM = 'limit';
     MatChipsModule,
     MatIconModule,
     MatPaginatorModule,
-    MatProgressSpinnerModule,
+    BookLoader,
     MatSelectModule,
     RouterLink,
   ],

@@ -2,16 +2,16 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 import { LibrariesService } from '../libraries.service';
 import { Library } from '../library.model';
 import { LibraryMembersService } from '../library-members.service';
+import { BookLoader } from '../../../core/loader/book-loader';
 
 /** Asks for confirmation and deletes the library. Closes with `true` once it is deleted. */
 @Component({
   selector: 'app-delete-library-dialog',
-  imports: [MatButtonModule, MatDialogModule, MatProgressSpinnerModule],
+  imports: [MatButtonModule, MatDialogModule, BookLoader],
   template: `
     <h2 mat-dialog-title>¿Eliminar «{{ library.name }}»?</h2>
     <mat-dialog-content>
@@ -43,7 +43,7 @@ import { LibraryMembersService } from '../library-members.service';
         (click)="confirm()"
       >
         @if (deleting()) {
-          <mat-spinner diameter="20" aria-label="Eliminando biblioteca" />
+          <app-book-loader diameter="20" aria-label="Eliminando biblioteca" />
         } @else {
           Eliminar
         }

@@ -3,7 +3,6 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatPaginatorIntl, MatPaginatorModule } from '@angular/material/paginator';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router, RouterLink } from '@angular/router';
 
@@ -20,6 +19,7 @@ import {
   summarizeCounts,
 } from './task-run.model';
 import { TaskRunsService } from './task-runs.service';
+import { BookLoader } from '../../../core/loader/book-loader';
 
 /**
  * The runs of the scheduled tasks, from the newest, and a button to launch the task by hand. Each
@@ -28,14 +28,7 @@ import { TaskRunsService } from './task-runs.service';
  */
 @Component({
   selector: 'app-backoffice-tasks-page',
-  imports: [
-    DatePipe,
-    MatButtonModule,
-    MatIconModule,
-    MatPaginatorModule,
-    MatProgressSpinnerModule,
-    RouterLink,
-  ],
+  imports: [DatePipe, MatButtonModule, MatIconModule, MatPaginatorModule, BookLoader, RouterLink],
   templateUrl: './backoffice-tasks-page.html',
   styleUrls: ['../shared/backoffice-page.scss', './backoffice-tasks-page.scss'],
   providers: [{ provide: MatPaginatorIntl, useClass: SpanishPaginatorIntl }],

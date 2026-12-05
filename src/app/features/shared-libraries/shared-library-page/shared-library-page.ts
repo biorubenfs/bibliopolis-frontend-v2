@@ -14,7 +14,6 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatPaginatorIntl, MatPaginatorModule } from '@angular/material/paginator';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { RouterLink } from '@angular/router';
 import { Observable, forkJoin, map, tap } from 'rxjs';
@@ -43,6 +42,7 @@ import {
   SharedBookDialogData,
   SharedBookDialogResult,
 } from '../shared-book-dialog/shared-book-dialog';
+import { BookLoader } from '../../../core/loader/book-loader';
 
 /** A library of another user and its books, in read-only. */
 @Component({
@@ -54,7 +54,7 @@ import {
     MatIconModule,
     MatInputModule,
     MatPaginatorModule,
-    MatProgressSpinnerModule,
+    BookLoader,
     RouterLink,
     UserBookCard,
     UserBooksTable,

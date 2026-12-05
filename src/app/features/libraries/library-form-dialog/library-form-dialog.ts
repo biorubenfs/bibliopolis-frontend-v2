@@ -18,7 +18,6 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Observable } from 'rxjs';
 
 import { ApiError } from '../../../core/http/api-error';
@@ -41,6 +40,7 @@ import {
   LIBRARY_NAME_MIN_LENGTH,
   Library,
 } from '../library.model';
+import { BookLoader } from '../../../core/loader/book-loader';
 
 export interface LibraryFormDialogData {
   /** Library to edit; when absent the dialog creates a new one. */
@@ -59,7 +59,7 @@ export interface LibraryFormDialogData {
     MatFormFieldModule,
     MatIconModule,
     MatInputModule,
-    MatProgressSpinnerModule,
+    BookLoader,
     TagBadge,
   ],
   templateUrl: './library-form-dialog.html',

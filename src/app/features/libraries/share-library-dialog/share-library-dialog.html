@@ -4,7 +4,7 @@
   @switch (state()) {
     @case ('loading') {
       <div class="status">
-        <mat-spinner diameter="32" aria-label="Cargando personas con acceso" />
+        <app-book-loader diameter="32" aria-label="Cargando personas con acceso" />
       </div>
     }
     @case ('error') {
@@ -41,7 +41,7 @@
           disabledInteractive
         >
           @if (inviting()) {
-            <mat-spinner diameter="20" aria-label="Invitando" />
+            <app-book-loader diameter="20" aria-label="Invitando" />
           } @else {
             Invitar
           }

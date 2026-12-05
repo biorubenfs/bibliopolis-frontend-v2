@@ -5,7 +5,6 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatPaginatorIntl, MatPaginatorModule } from '@angular/material/paginator';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 import { SpanishPaginatorIntl } from '../../../core/i18n/paginator-intl';
@@ -14,6 +13,7 @@ import { CatalogBook } from './catalog-book.model';
 import { CatalogBooksService } from './catalog-books.service';
 import { EditBookDialog, EditBookDialogData } from './edit-book-dialog/edit-book-dialog';
 import { NewBookDialog, NewBookDialogResult } from './new-book-dialog/new-book-dialog';
+import { BookLoader } from '../../../core/loader/book-loader';
 
 const DIALOG_SIZE = { width: '560px', maxWidth: 'calc(100vw - 32px)' };
 
@@ -26,7 +26,7 @@ const DIALOG_SIZE = { width: '560px', maxWidth: 'calc(100vw - 32px)' };
     MatIconModule,
     MatInputModule,
     MatPaginatorModule,
-    MatProgressSpinnerModule,
+    BookLoader,
   ],
   templateUrl: './backoffice-books-page.html',
   styleUrls: ['../shared/backoffice-page.scss', './backoffice-books-page.scss'],

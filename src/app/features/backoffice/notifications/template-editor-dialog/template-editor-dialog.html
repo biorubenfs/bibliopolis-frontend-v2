@@ -67,7 +67,7 @@
     <button mat-button type="button" mat-dialog-close>Cancelar</button>
     <button mat-flat-button type="submit" [disabled]="isUnchanged() || saving()">
       @if (saving()) {
-        <mat-spinner diameter="20" aria-label="Guardando plantilla" />
+        <app-book-loader diameter="20" aria-label="Guardando plantilla" />
       } @else {
         Guardar
       }

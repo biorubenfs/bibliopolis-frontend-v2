@@ -13,7 +13,6 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTooltipModule } from '@angular/material/tooltip';
 
 import { LibrariesService } from '../../libraries/libraries.service';
@@ -31,6 +30,7 @@ import {
   sortTags,
 } from '../tag.model';
 import { TagsService, tagErrorMessage } from '../tags.service';
+import { BookLoader } from '../../../core/loader/book-loader';
 
 type LoadState = 'loading' | 'loaded' | 'error';
 
@@ -48,7 +48,7 @@ export const MANAGE_TAGS_DIALOG_SIZE = { width: '560px', maxWidth: 'calc(100vw -
     MatFormFieldModule,
     MatIconModule,
     MatInputModule,
-    MatProgressSpinnerModule,
+    BookLoader,
     MatTooltipModule,
     TagBadge,
     TagColorPicker,

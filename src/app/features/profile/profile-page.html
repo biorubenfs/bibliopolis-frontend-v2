@@ -31,7 +31,7 @@
 
       <button mat-flat-button type="submit" class="submit" [disabled]="savingName()">
         @if (savingName()) {
-          <mat-spinner diameter="20" aria-label="Actualizando perfil" />
+          <app-book-loader diameter="20" aria-label="Actualizando perfil" />
         } @else {
           Actualizar perfil
         }
@@ -143,7 +143,7 @@
 
       <button mat-flat-button type="submit" class="submit" [disabled]="savingPassword()">
         @if (savingPassword()) {
-          <mat-spinner diameter="20" aria-label="Actualizando contraseña" />
+          <app-book-loader diameter="20" aria-label="Actualizando contraseña" />
         } @else {
           Actualizar contraseña
         }

@@ -21,12 +21,12 @@ import { ErrorStateMatcher } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 import { AuthService } from '../../core/auth/auth.service';
 import { ApiError } from '../../core/http/api-error';
 import { UsersService } from '../../core/users/users.service';
+import { BookLoader } from '../../core/loader/book-loader';
 
 const NAME_MIN_LENGTH = 2;
 /** Same limits as the backend. */
@@ -62,7 +62,7 @@ class PasswordMismatchErrorMatcher implements ErrorStateMatcher {
     MatFormFieldModule,
     MatIconModule,
     MatInputModule,
-    MatProgressSpinnerModule,
+    BookLoader,
   ],
   templateUrl: './profile-page.html',
   styleUrl: './profile-page.scss',

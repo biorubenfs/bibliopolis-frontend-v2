@@ -6,7 +6,6 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatPaginatorIntl, MatPaginatorModule } from '@angular/material/paginator';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTooltipModule } from '@angular/material/tooltip';
 
 import { SpanishPaginatorIntl } from '../../../core/i18n/paginator-intl';
@@ -21,6 +20,7 @@ import {
   ResetPasswordDialog,
   ResetPasswordDialogData,
 } from './reset-password-dialog/reset-password-dialog';
+import { BookLoader } from '../../../core/loader/book-loader';
 
 const DIALOG_SIZE = { width: '480px', maxWidth: 'calc(100vw - 32px)' };
 
@@ -34,7 +34,7 @@ const DIALOG_SIZE = { width: '480px', maxWidth: 'calc(100vw - 32px)' };
     MatIconModule,
     MatInputModule,
     MatPaginatorModule,
-    MatProgressSpinnerModule,
+    BookLoader,
     MatTooltipModule,
   ],
   templateUrl: './backoffice-users-page.html',

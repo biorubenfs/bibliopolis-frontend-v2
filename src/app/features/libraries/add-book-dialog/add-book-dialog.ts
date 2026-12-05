@@ -12,7 +12,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Subscription } from 'rxjs';
 
 import { ApiError } from '../../../core/http/api-error';
@@ -21,6 +20,7 @@ import { ExternalBook } from '../../books/external-book.model';
 import { ExternalBooksService } from '../../books/external-books.service';
 import { LibrariesService } from '../libraries.service';
 import { AddBookToLibrary, toAddBookToLibrary } from '../library.model';
+import { BookLoader } from '../../../core/loader/book-loader';
 
 export interface AddBookDialogData {
   libraryId: string;
@@ -46,7 +46,7 @@ const NOT_BLANK = [Validators.required, Validators.pattern(/\S/)];
     MatDialogModule,
     MatFormFieldModule,
     MatInputModule,
-    MatProgressSpinnerModule,
+    BookLoader,
   ],
   templateUrl: './add-book-dialog.html',
   styleUrl: './add-book-dialog.scss',

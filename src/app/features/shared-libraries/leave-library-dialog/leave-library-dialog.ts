@@ -1,16 +1,16 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 import { ApiError } from '../../../core/http/api-error';
 import { SharedLibrariesService } from '../shared-libraries.service';
 import { SharedLibrary } from '../shared-library.model';
+import { BookLoader } from '../../../core/loader/book-loader';
 
 /** Asks for confirmation and leaves the library. Closes with `true` once it is done. */
 @Component({
   selector: 'app-leave-library-dialog',
-  imports: [MatButtonModule, MatDialogModule, MatProgressSpinnerModule],
+  imports: [MatButtonModule, MatDialogModule, BookLoader],
   template: `
     <h2 mat-dialog-title>¿Salir de «{{ library.name }}»?</h2>
     <mat-dialog-content>
@@ -34,7 +34,7 @@ import { SharedLibrary } from '../shared-library.model';
         (click)="confirm()"
       >
         @if (leaving()) {
-          <mat-spinner diameter="20" aria-label="Saliendo de la biblioteca" />
+          <app-book-loader diameter="20" aria-label="Saliendo de la biblioteca" />
         } @else {
           Salir
         }

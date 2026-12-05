@@ -14,7 +14,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectChange, MatSelectModule } from '@angular/material/select';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -29,6 +28,7 @@ import {
   importErrorMessage,
 } from '../import.model';
 import { ImportsService } from '../imports.service';
+import { BookLoader } from '../../../core/loader/book-loader';
 
 export interface ImportCsvDialogData {
   /** The library to import into. */
@@ -45,13 +45,7 @@ type Step = 'file' | 'review';
  */
 @Component({
   selector: 'app-import-csv-dialog',
-  imports: [
-    MatButtonModule,
-    MatDialogModule,
-    MatFormFieldModule,
-    MatProgressSpinnerModule,
-    MatSelectModule,
-  ],
+  imports: [MatButtonModule, MatDialogModule, MatFormFieldModule, BookLoader, MatSelectModule],
   templateUrl: './import-csv-dialog.html',
   styleUrl: './import-csv-dialog.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
