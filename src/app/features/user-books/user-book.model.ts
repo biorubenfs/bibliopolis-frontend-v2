@@ -23,8 +23,8 @@ export interface UserBook {
   rating: number | null;
   notes: string | null;
   readingStatus: ReadingStatus | null;
-  /** The day the book was finished, as YYYY-MM-DD. Only a read book may have it, and it may not. */
-  finishedAt: string | null;
+  /** The year the book was finished. Only a read book may have it, and it may not. */
+  finishedYear: number | null;
   userId: string;
   createdAt: string;
   updatedAt: string;
@@ -56,7 +56,20 @@ export interface ListedBook extends Pick<
 }
 
 /** The backend requires the four fields on every update. */
-export type UpdateUserBook = Pick<UserBook, 'rating' | 'notes' | 'readingStatus' | 'finishedAt'>;
+export type UpdateUserBook = Pick<UserBook, 'rating' | 'notes' | 'readingStatus' | 'finishedYear'>;
+
+/** The oldest year a book can be finished in, the same one the backend accepts. */
+export const FIRST_READ_YEAR = 2000;
+
+/**
+ * The years a book can be finished in, newest first: from the current one back to the first one,
+ * and the selected one if it is out of that range, so it can still be shown.
+ */
+export function readYears(currentYear: number, selected: number | null = null): number[] {
+  const newest = Math.max(currentYear, selected ?? currentYear);
+  const oldest = Math.min(FIRST_READ_YEAR, selected ?? FIRST_READ_YEAR);
+  return Array.from({ length: newest - oldest + 1 }, (_, index) => newest - index);
+}
 
 /** Validation limits defined by the backend (see docs/api/user-books.md). */
 export const USER_BOOK_RATINGS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];

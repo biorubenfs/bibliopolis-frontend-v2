@@ -2,11 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from '@an
 import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
 
-import { READING_STATUSES } from '../user-book.model';
+import { READING_STATUSES, readYears } from '../user-book.model';
 import { ReadingStatusQuery } from '../user-books.service';
-
-/** The oldest year offered by the year filter, unless the URL asks for an older one. */
-export const FIRST_READ_YEAR = 2000;
 
 /** Query params of the filter, the same in every list of books. */
 export const STATUS_QUERY_PARAM = 'status';
@@ -63,13 +60,8 @@ export class ReadingStatusFilter {
     this.options.find(({ value }) => value === this.status()),
   );
 
-  /** From this year back to the first one, and the one in the URL if it is older. */
-  protected readonly years = computed(() => {
-    const current = this.currentYear();
-    const selected = this.year();
-    const first = Math.min(FIRST_READ_YEAR, selected ?? FIRST_READ_YEAR);
-    return Array.from({ length: current - first + 1 }, (_, index) => current - index);
-  });
+  /** From this year back to the first one, and the one in the URL if it is out of that range. */
+  protected readonly years = computed(() => readYears(this.currentYear(), this.year()));
 
   protected changeStatus(value: ReadingStatusQuery | null): void {
     // «Todos los estados» is null. The year only applies to the read books

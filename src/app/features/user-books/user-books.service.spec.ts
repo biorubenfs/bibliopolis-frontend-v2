@@ -100,7 +100,7 @@ describe('UserBooksService', () => {
       rating: 5,
       notes: null,
       readingStatus: 'read' as const,
-      finishedAt: '2026-03-14',
+      finishedYear: 2026,
     };
     service.update('ub-1', changes).subscribe((book) => (result = book));
 
